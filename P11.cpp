@@ -7,15 +7,16 @@
 
 std::vector<std::vector<int>> transpose(std::vector<std::vector<int>> a) {
     int rs,cs; 
-    std::vector<std::vector<int>> at(rs, std::vector<int>(cs,0));   
     rs = a.size();
     cs = a[0].size();
+    std::vector<std::vector<int>> at(cs, std::vector<int>(rs,0));   
     for(int i = 0; i<cs; i++){
         for(int j = 0; j<rs; j++){
+            at[i][j] = a[j][i];
 
         }
     }
-
+return at;
 }
 
 int main(){
@@ -43,25 +44,29 @@ std::vector<std::string> MatrixRawStr = {"08 02 22 97 38 15 00 40 00 75 04 05 07
 int numRows = MatrixRawStr.size();
 std::vector<std::vector<int>> numMatrix(numRows);
 
-
+int rowCount = 0;
 for(const std::string& row : MatrixRawStr){
     //Read each string in MatrixRawStr
     std::string elem; //this is the container for each number in the element 
-    int rowCount = 0;
-    for (const char& c:row){
-        if (c == ' ' ){
+    
+    for (int i =0; i<row.size()-1;i++){
+        if (row[i] != ' ' && row[i+1] !=' '){
             // the number is done being read and now needs to be converted to an int and added to numMatrix.
+            elem+=row[i];
+            elem+=row[i+1];
             int elmInt = std::stoi(elem);
-            elem ="";
             numMatrix[rowCount].push_back(elmInt);
+            elem ="";
+            i++;
         }
-        else{
-            elem+=c;
+        else if(row[i] ==' '){
+            continue;
         }
     }
     rowCount++;
 
 }
+
 
 
 
